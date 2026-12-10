@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: cursive;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 2px solid black;
+}
+
+#caixa-estoques{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px;
+
+}
+
+.cartao{
+ border: 2px solid black;
+ text-align: center;
+ border-radius: 12px;
+}
+
+.cartao img{
+    width: 90px;
+    height: 80px;
+    object-fit: contain;
+    margin: 15px auto;
+    display: block;
+}
+
+.cartao figcaption{
+
+    border-top: 2px solid black;
+    padding: 10px;
+}
+
+.cartao button{
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.cartao:hover{
+    background-color: #f0f0f0;
+}
+
+#menu svg{
+
+    width: 28px;
+    height: 28px;
+}
+
+#menu{
+
+    position: relative;
+    order: -1;
+}
+
+#menu button{
+    background: none;
+    border: none;
+    cursor: pointer;
+    right:0;
+}
+
+#opcoes img{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+}
+
+#opcoes{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border: 2px solid black;
+    width: 200px;
+    padding: 15px;
+    z-index: 10;
+    display: none;
+    border-radius: 12px;
+
+}
+
+#opcoes a{
+
+display: block;
+padding: 8px;
+text-decoration: none;
+color: black;
+
+}
+
+#opcoes.ativado{
+    display: block;
+}
+
+#perfil{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#btnSair{
+    background: none;
+    border: none;
+    color: rgb(63, 57, 57);
+    text-align: left;
+    width: 100%;
+    font-size: 16px;
+    padding: 8px;
+
+
+}
+
+#btnExcluir{
+    background: none;
+    border: none;
+    color: rgb(255, 0, 0);
+    text-align: left;
+    width: 100%;
+    font-size: 16px;
+    padding: 8px;
+
+}
+
+.btn-excluir-produto{
+
+    background: none;
+    border: none;
+    color: red;
+    margin-left: 20px;
+
+}

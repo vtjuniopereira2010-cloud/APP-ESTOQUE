@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movimentações</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+  <main>
+
+  <a href="index.html">Voltar para Tela Inicial</a>
+
+    <h1>Movimentações</h1>
+    <p>Acompanhe as entradas e saídas de produtos.</p>
+
+    <section class="resumos">
+      <div class="card compras">
+        Compras
+        <h2 id="compras">0 un.</h2>
+      </div>
+
+      <div class="card vendas">
+        Vendas
+        <h2 id="vendas">0 un.</h2>
+      </div>
+
+      <div class="card total">
+        Estoque atual
+        <h2 id="estoque">0 un.</h2>
+      </div>
+    </section>
+
+    <h3>Nova movimentação</h3>
+    <form id="formulario">
+     <select id="produto" required><option value="">Selecione um produto</option></select>
+      <input type="number" id="quantidade" placeholder="Quantidade" min="1" step="1" required>
+      <select id="tipo" required>
+        <option value="">Tipo</option>
+        <option value="Compra">Compra</option>
+        <option value="Venda">Venda</option>
+      </select>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <section class="filtros">
+      <input type="text" id="pesquisa" placeholder="Buscar produto...">
+      <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="Compra">Compras</option>
+        <option value="Venda">Vendas</option>
+      </select>
+    </section>
+
+    <div class="tabela">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Produto</th>
+            <th>Tipo</th>
+            <th>Quantidade</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+
+    <p id="resultado">Mostrando 0 registros</p>
+  </main>
+
+  <script src="script3.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Área de Login</title>
+ <link rel="stylesheet" href="login.css">
+</head>
+<body>
+ <header>
+ <h1>VirtualStock</h1>
+ <p>Área do Usuário</p>
+ </header>
+ <main>
+ <section class="login">
+ <h2>Entrar</h2>
+ <p class="descricao" >Digite seus dados para acessar a sua conta</p>
+ <form action="" id="formLogin">
+ <label for="email">E-mail</label>
+ <input type="email" name="email" id="email" placeholder="Digite seu email" required>
+
+ <label for="senha">Senha</label>
+ <input type="password" name="senha" id="senha" placeholder="Digite sua senha" required>
+<button type="submit">Entrar</button>
+ </form>
+ <p class="Cadastro">Ainda não possui uma conta? <a href="#" id="abrirCadastro">Cadastre-se</a></p>
+
+ <div id="areaCadastro" style="display: none;">
+
+ <h2>Cadastrar Usuário</h2>
+
+ <form id="formCadastro">
+ <label for="nome">Nome completo</label>
+ <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+ <label for="emailCadastro">E-mail</label>
+ <input type="email" id="emailCadastro" placeholder="Digite seu email" required>
+
+ <label for="senhaCadastro">Senha</label>
+ <input type="password" id="senhaCadastro" placeholder="Crie uma senha" required>
+
+ <button type="submit">Cadastrar</button>
+ </form>
+
+ <p class="Cadastro">
+ <a href="#" id="voltar">Voltar para login</a>
+ </p>
+
+</div>
+ </section>
+ </main>
+
+ <script>
+
+const cadastro = document.getElementById("areaCadastro");
+const login = document.querySelector("form");
+const titulo = document.querySelector(".login h2");
+const descricao = document.querySelector(".descricao");
+const perguntaCadastro = document.querySelector(".Cadastro");
+const linkCadastro = document.getElementById("abrirCadastro");
+const linkVoltar = document.getElementById("voltar");
+const leituraDados = document.getElementById("formCadastro");
+const verificacaoDados = document.getElementById("formLogin");
+
+
+linkCadastro.addEventListener("click", function(event) {
+ event.preventDefault();
+
+ login.style.display = "none";
+ titulo.style.display = "none";
+ descricao.style.display = "none";
+ perguntaCadastro.style.display = "none";
+
+ cadastro.style.display = "block";
+});
+
+linkVoltar.addEventListener("click", function(event) {
+ event.preventDefault();
+
+ cadastro.style.display = "none";
+ login.style.display = "block";
+ titulo.style.display = "block";
+ descricao.style.display = "block";
+ perguntaCadastro.style.display = "block";
+
+});
+
+leituraDados.addEventListener("submit", function(event){
+ event.preventDefault()
+
+ const nomeCadastro = document.getElementById("nome").value.trim();
+ const emailCadastro = document.getElementById("emailCadastro").value.trim();
+ const senhaCadastro = document.getElementById("senhaCadastro").value.trim();
+
+ const lista = JSON.parse(localStorage.getItem("usuarios"))||[];
+
+ lista.push({ nome: nomeCadastro, email: emailCadastro, senha: senhaCadastro });
+
+ localStorage.setItem("usuarios", JSON.stringify(lista));
+
+ alert("Cadastro realizado!")
+ leituraDados.reset()
+
+ linkVoltar.click();
+
+})
+
+verificacaoDados.addEventListener("submit", function(event){
+event.preventDefault()
+
+const emailLogin = document.getElementById("email").value.trim();
+const senhaLogin = document.getElementById("senha").value.trim();
+
+const lista = JSON.parse(localStorage.getItem("usuarios"))||[];
+
+const encontrado = lista.find(u => u.email === emailLogin && u.senha === senhaLogin);
+
+if(encontrado){
+ localStorage.setItem("usuarioLogado", JSON.stringify(encontrado))
+
+ window.location.href = "index.html"
+
+} else{
+
+alert("Email ou senha incorretos!")
+
+}
+
+})
+
+</script>
+ <footer>
+ <p>&copy; 2026 - Todos os direitos reservados.</p>
+ </footer>
+</body>
+</html>
